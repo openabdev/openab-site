@@ -39,13 +39,12 @@ CARDS = {                        # product-card stickers, all RGBA on transparen
     "oab-pty": SRC / "oab-pty.png",                            # 1254x1254
     "oab-computer": SRC / "oab-computer.png",                  # 1290x1219
     "oab-sb": SRC / "oab-sb.png",                              # 1278x1230
+    "oab-sentinel": SRC / "oab-sentinel.png",                  # 1600x1600, cutout from concept-a-approval-card.webp
     "oab-nearpush": SRC / "oab-nearpush.png",                  # 1254x1254, art left of centre
 }
 APPS = {                         # app icons as served on connect.openab.dev (squircle, RGBA)
     "openab-connect": pathlib.Path.home() / "repo/connect-site/icon.png",
     "openab-remote": pathlib.Path.home() / "repo/connect-site/remote-icon.png",
-    # OAB Sentinel iOS AppIcon (1024x1024 RGB full-bleed square; masked to iOS squircle below)
-    "oab-sentinel": pathlib.Path.home() / "repo/openab-sentinel/apps/ios/Sentinel/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
 }
 APP_SCALE = 0.88                 # squircle fills its box; inset to match the stickers' weight
 FIELD = (0xF7, 0xF4, 0xFC)       # --bg in style.css
@@ -143,18 +142,7 @@ def main():
         made += [save(ic, f"{name}-56.png", 56, optimize=True),
                  save(ic, f"{name}-112.png", 112, optimize=True)]
     for name, src in APPS.items():
-        raw = Image.open(src)
-        if raw.mode != "RGBA":
-            ic = raw.convert("RGBA")
-            w, h = ic.size
-            scale = 4
-            mask = Image.new("L", (w * scale, h * scale), 0)
-            draw = ImageDraw.Draw(mask)
-            r = round(min(w, h) * 0.2237 * scale)
-            draw.rounded_rectangle((0, 0, w * scale - 1, h * scale - 1), radius=r, fill=255)
-            ic.putalpha(mask.resize((w, h), Image.LANCZOS))
-        else:
-            ic = raw.convert("RGBA")
+        ic = Image.open(src).convert("RGBA")
         side = round(ic.width / APP_SCALE)
         sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
         sq.alpha_composite(ic, ((side - ic.width) // 2, (side - ic.height) // 2))
