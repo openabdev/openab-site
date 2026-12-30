@@ -39,6 +39,7 @@ CARDS = {                        # product-card stickers, all RGBA on transparen
     "oab-pty": SRC / "oab-pty.png",                            # 1254x1254
     "oab-computer": SRC / "oab-computer.png",                  # 1290x1219
     "oab-sb": SRC / "oab-sb.png",                              # 1278x1230
+    "oab-sentinel": SRC / "oab-sentinel.png",                  # 1600x1600, cutout from concept-a-approval-card.webp
     "oab-nearpush": SRC / "oab-nearpush.png",                  # 1254x1254, art left of centre
 }
 APPS = {                         # app icons as served on connect.openab.dev (squircle, RGBA)

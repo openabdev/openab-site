@@ -61,6 +61,9 @@ PRODUCTS = [
     dict(key="octobroker", badge="oss", name="octobroker", icon=("art", "octobroker"), accent="#7A3E6E",
          tags="Rust · Kubernetes · ECS", link="https://github.com/openabdev/octobroker",
          link_label="github.com/openabdev/octobroker"),
+    dict(key="sentinel", badge="oss", name="OAB Sentinel", icon=("art", "oab-sentinel"), accent="#B45309",
+         tags="Rust · iOS · Android", link="https://github.com/openabdev/openab-sentinel",
+         link_label="github.com/openabdev/openab-sentinel"),
     # Private repo, to be renamed: no link until it is public. Badged as a private
     # preview; the Connect and Remote cards are App Store apps, not open source.
     dict(key="nearpush", badge="preview", name="oab-nearpush", icon=("art", "oab-nearpush"), accent="#3E6A9E",
@@ -139,6 +142,13 @@ T["en"] = dict(
                     "key against a default-deny tool and repo policy, then mints short-lived, "
                     "repo-scoped GitHub App tokens.",
                     "giving a fleet of agents GitHub access you can scope, audit and revoke."),
+        sentinel=("Approval gate for agent actions",
+                  "Approve or reject your AI agents' actions from your phone. Agents never hold "
+                  "real credentials: Sentinel checks every write against per-identity policy, "
+                  "grades it Green, Orange or Red, and sends anything that needs a human to the "
+                  "iOS and Android app as a swipe card. Autopilot lets Green pass on a visible "
+                  "countdown, and a decision on one device clears the card everywhere.",
+                  "letting agents do real work without handing them your credentials — or losing the final say."),
         nearpush=("Desk display for agent status",
                   "Turns an iPhone into a dedicated desk display for your coding agent, one large "
                   "card at a time: \u201callow.\u201d when it needs permission, \u201cyour turn.\u201d when it is "
@@ -207,6 +217,11 @@ T["zh"] = dict(
                     "甚至 git push。octobroker 以可撤銷的金鑰比對每個 agent「預設拒絕」的工具與 repo 政策，"
                     "再發放短效、限定 repo 的 GitHub App token。",
                     "給一整批 agent 可限縮、可稽核、可撤銷的 GitHub 權限。"),
+        sentinel=("Agent 動作核准閘門",
+                  "從手機核准或駁回你的 AI agent 的動作。Agent 不持有任何真實憑證：Sentinel 逐筆以身分政策檢查每個寫入、"
+                  "分成 Green、Orange、Red 三級風險，需要人判斷的就送到 iOS 與 Android App 變成一張滑動卡片。"
+                  "Autopilot 讓 Green 在看得見的倒數後自動放行；任一台裝置做了決定，所有裝置上的卡片同步清除。",
+                  "讓 agent 做真正的工作，又不用把憑證交給它——最後的決定權還在你手上。"),
         nearpush=("Agent 狀態桌面顯示器",
                   "把 iPhone 變成桌上專門顯示 coding agent 狀態的螢幕，一次只顯示一張大卡片："
                   "需要權限時是「allow.」，等你回答時是「your turn.」，任務完成時是「all set.」。"
@@ -280,6 +295,12 @@ T["ja"] = dict(
                     "さらに git push まで使えます。octobroker は失効可能なキーでエージェントを確認し、"
                     "デフォルト拒否のツール・リポジトリポリシーを適用したうえで、短命でリポジトリ限定の GitHub App トークンを発行します。",
                     "多数のエージェントに、範囲を絞れて、監査でき、取り消せる GitHub アクセスを与える。"),
+        sentinel=("エージェント操作の承認ゲート",
+                  "AI エージェントの操作をスマートフォンから承認・却下できます。エージェントは本物の認証情報を一切持ちません。"
+                  "Sentinel は書き込みごとに ID ごとのポリシーを確認し、Green・Orange・Red の 3 段階に分け、"
+                  "人の判断が要るものを iOS／Android アプリへスワイプカードとして送ります。"
+                  "Autopilot は Green を目に見えるカウントダウンのあと自動で通し、1 台で決めれば全デバイスのカードが消えます。",
+                  "エージェントに認証情報を渡さず、最終判断も手放さずに、実際の作業をさせる。"),
         nearpush=("エージェント状態のデスクディスプレイ",
                   "iPhone を、コーディングエージェントの状態を映す専用のデスクディスプレイにします。"
                   "表示は一度に大きなカード一枚。許可が必要なら「allow.」、あなたの返事を待っているなら"
@@ -350,6 +371,12 @@ T["ko"] = dict(
                     "git push까지 씁니다. octobroker는 취소 가능한 키로 에이전트를 확인하고 기본 거부 도구·저장소 정책을 "
                     "적용한 뒤, 수명이 짧고 저장소로 범위가 제한된 GitHub App 토큰을 발급합니다.",
                     "여러 에이전트에게 범위를 좁히고, 감사하고, 취소할 수 있는 GitHub 접근 주기."),
+        sentinel=("에이전트 작업 승인 게이트",
+                  "AI 에이전트의 작업을 휴대전화에서 승인하거나 거부할 수 있습니다. 에이전트는 실제 자격 증명을 전혀 갖지 않습니다. "
+                  "Sentinel은 쓰기마다 신원별 정책을 확인하고 Green·Orange·Red 3단계로 나누며, "
+                  "사람의 판단이 필요한 것은 iOS·Android 앱으로 스와이프 카드를 보냅니다. "
+                  "Autopilot은 Green을 눈에 보이는 카운트다운 뒤에 자동으로 통과시키고, 한 기기에서 결정하면 모든 기기의 카드가 함께 사라집니다.",
+                  "에이전트에게 자격 증명을 건네지 않고, 최종 결정권도 잃지 않으면서 실제 작업을 맡기기."),
         nearpush=("에이전트 상태 데스크 디스플레이",
                   "iPhone을 코딩 에이전트 상태 전용 데스크 디스플레이로 바꿉니다. 한 번에 큰 카드 한 장: "
                   "권한이 필요하면 \u201callow.\u201d, 내 답을 기다리면 \u201cyour turn.\u201d, 작업이 끝나면 "
